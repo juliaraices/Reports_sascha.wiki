@@ -1,5 +1,7 @@
 # Report 1: Genome/transcriptome assembly and quality check
 
+## > 1
+
 >Girl! this is awesome! I never got a report on github! I am so happy and proud of you for knowing how to use this! It is super hard! Here, have an extra 0.5 from your grade!
 
 
@@ -33,7 +35,8 @@ unset SLURM_EXPORT_ENV | do not export the local environment to the compute node
 export OMP_NUM_THREADS=$SLURM_CPUS_PER_TASK | set the number of threads to the SLURM internal variable
 srun echo "example text" | to print text
 
->this is amazing! it will come in handy multiple times if you use the cluster regularly! Well done! (｡◕‿‿◕｡)
+>this is amazing! it will come in handy multiple times if you use the cluster regularly! Well done!
+> (｡◕‿‿◕｡)
 
 A command to check the status of the queue: **squeue -u agreshno**
 
@@ -154,10 +157,14 @@ The program SOAPdenovo-trans was used to assemble the transcriptome. To use this
 1. [soapconfig.txt](https://github.com/agreshno/bioinf/blob/master/soapconfig.txt) - a configuration file that contains the information for SOAPdenovo-trans about the sequencing libraries
 2. [SOAPdenovo-trans.sh](https://github.com/agreshno/bioinf/blob/master/SOAPdenovo-trans.sh) - a SLURM script
 
+> ʕ •́؈•̀)
+
 Command | Meaning
 -|-
 module load SOAPdenovoTrans | to download SOAPdenovo-trans program
 srun SOAPdenovo-Trans-31mer all -s soapconfig.txt -K 31 -o TranscriptAssembly -p 16 1> TranscriptAssembly.stdout 2> TranscriptAssembly.stderr | to assemble transcriptome
+
+> (/¯◡ ‿ ◡)/¯
 
 ## Part II: Comparison of the quality of the different assemblies
 
@@ -167,9 +174,11 @@ For scaffold4 Locus_8_1 17.5 Blast result was:
 
 ![blas_res](https://github.com/agreshno/bioinf/blob/master/blast_res.png)
 
-As we can see from this table there was no contamination; this RNA belongs to Homo Sapiens species.
+As we can see from this table there was no contamination; this RNA belongs to _Homo sapiens_ species.
 
-For scaffold3 Locus_8_0 25.7 the best score again belongs to a sample Homo Sapiens:
+> species name should always be italic, and the epithet (last part of the name) is always lower case =]
+
+For scaffold3 Locus_8_0 25.7 the best score again belongs to a sample _Homo sapiens_:
 
 ![blast_res_2](https://github.com/agreshno/bioinf/blob/master/blast_res2.png)
 
@@ -178,6 +187,8 @@ The same for the scaffold scaffold1 Locus_3_0  3.5:
 ![blast_res_3](https://github.com/agreshno/bioinf/blob/master/blast_res3.png)
 
 These three examples indicate that there was no contamination in the sample.
+
+> would you expect any other species to match to any part of you reads? why or why not?
 
 **Assembly stats**
 
@@ -192,11 +203,17 @@ The total number of scaffold | 1585548
 The largest scaffold | 35840
 N50 | 653
 
+> great! but, how did you get to those numbers? are they automatically outputted or did you need to run something specific?
+
 The percentage of Ns is less than 1% which indicates good quality of the assembly (no gaps). Assembly statistics suggest continuous assembly (N50 is big enough).
+
+> What is N? What do they represent? Why is it important?
 
 **BUSCO analysis**
 
 We used BUSCO program to check the quality of our assembly; in a good assembly the set of conserved genes for all eukaryotes should be found.
+
+> (=^･ｪ･^=))ﾉ彡☆
 
 First, we downloaded the set of conserved genes for all eukaryotes from the BUSCO website with the following command:
 
@@ -229,3 +246,26 @@ The final plot:
 ![busco_plot](https://github.com/agreshno/bioinf/blob/master/busco_plot.png)
 
 Most of the genes were found in our assembly. In general, we can say that the quality of transcriptome assembly is much better than the quality of genome assembly.
+
+> and "how would this influence your strategy if you were starting a genome project for a species with a very large genome?"
+
+>Dear Sascha,
+>
+>Oh my goddess!! This was awesome! Well done! please check my comments for more details and tips. In general this was very good, you managed to explain all steps, and providing the codes is terrific! I couldn't have asked for more! Well, actually, the figures and tables could have had captions, but you do refer to them in the text and explains them in it, so it is ultimately ok. But, again, amazing work.
+>
+>Well done!
+>Julia
+>
+>
+> Has title and author(s) (3-1) | 1
+> All figures and tables have captions (3-1) | 3
+> Captions are coherent and explain the figure/table (5-1) | 5
+> All questions proposed were answered (5-1) | 1.5
+> Text is well written and easy to read and understand (4-1) | 1
+> It is possible to re-do the steps to get final product (5-1) | 1
+> Submission until deadline (up to 0.7) | 0.7
+> Pretty pictures (up to 0.05) | 0.05
+> Well formatted text (up to 0.05) | 0.05
+> References (up to 0.1) | 0
+> Positive comments (up to 0.1) | 0.1
+> Final grade (5-1) | 0.75 (i.e. 1 - best)
