@@ -1,6 +1,6 @@
 # Report 1: Genome/transcriptome assembly and quality check
 
-## > 1
+#### 1
 
 >Girl! this is awesome! I never got a report on github! I am so happy and proud of you for knowing how to use this! It is super hard! Here, have an extra 0.5 from your grade!
 
@@ -257,15 +257,17 @@ Most of the genes were found in our assembly. In general, we can say that the qu
 >Julia
 >
 >
-> Has title and author(s) (3-1) | 1
-> All figures and tables have captions (3-1) | 3
-> Captions are coherent and explain the figure/table (5-1) | 5
-> All questions proposed were answered (5-1) | 1.5
-> Text is well written and easy to read and understand (4-1) | 1
-> It is possible to re-do the steps to get final product (5-1) | 1
-> Submission until deadline (up to 0.7) | 0.7
-> Pretty pictures (up to 0.05) | 0.05
-> Well formatted text (up to 0.05) | 0.05
-> References (up to 0.1) | 0
-> Positive comments (up to 0.1) | 0.1
-> Final grade (5-1) | 0.75 (i.e. 1 - best)
+Has title and author(s) (3-1) | 1
+All figures and tables have captions (3-1) | 3
+Captions are coherent and explain the figure/table (5-1) | 5
+All questions proposed were answered (5-1) | 1.5
+Text is well written and easy to read and understand (4-1) | 1
+It is possible to re-do the steps to get final product (5-1) | 1
+Submission until deadline (up to 0.7) | 0.7
+Pretty pictures (up to 0.05) | 0.05
+Well formatted text (up to 0.05) | 0.05
+References (up to 0.1) | 0
+Positive comments (up to 0.1) | 0.1
+Final grade (5-1) | 0.75 (i.e. 1 - best)
+>
+>
