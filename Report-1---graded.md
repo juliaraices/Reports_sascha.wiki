@@ -259,6 +259,7 @@ Most of the genes were found in our assembly. In general, we can say that the qu
 >Julia
 >
 >
+_|_
 -|-
 Has title and author(s) (3-1) | 1
 All figures and tables have captions (3-1) | 3
