@@ -249,6 +249,8 @@ Most of the genes were found in our assembly. In general, we can say that the qu
 
 > and "how would this influence your strategy if you were starting a genome project for a species with a very large genome?"
 
+***
+
 >Dear Sascha,
 >
 >Oh my goddess!! This was awesome! Well done! please check my comments for more details and tips. In general this was very good, you managed to explain all steps, and providing the codes is terrific! I couldn't have asked for more! Well, actually, the figures and tables could have had captions, but you do refer to them in the text and explains them in it, so it is ultimately ok. But, again, amazing work.
@@ -257,6 +259,7 @@ Most of the genes were found in our assembly. In general, we can say that the qu
 >Julia
 >
 >
+-|-
 Has title and author(s) (3-1) | 1
 All figures and tables have captions (3-1) | 3
 Captions are coherent and explain the figure/table (5-1) | 5
