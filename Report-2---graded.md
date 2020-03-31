@@ -6,9 +6,7 @@ First, a folder **SASCHA_module2** was created.
 
 **cd /nfs/scistore03/vicosgrp/Bioinformatics_2020/SASCHA_module2/**
 
--
-again, I really like that you write all the steps! It will be super useful if/when you get back to this =]
--
+>again, I really like that you write all the steps! It will be super useful if/when you get back to this =]
 
 ## Part I. Estimation of gene expression and detection of differentially expressed transcripts
 
@@ -21,19 +19,31 @@ Phenotype | SRA ID
 DDT-resistant (91-R)| SRR5311882, SRR5311883, SRR5311884
 DDT-susceptible (91-C)| SRR5311881, SRR5311880, SRR5311879
 
-Reads were predownloaded on the cluster and then simply copied with the following command:
+> perfect1 always provid the SRA ids ʕっ•ᴥ•ʔっ
+
+Reads were pre-downloaded on the cluster and then simply copied with the following command:
 
 **ln -s /nfs/scistore03/vicosgrp/Bioinformatics_2020/BV_module2/1-Reads/&ast;fastq .**
+
+> do you remember what that command does? Why did we use it?
 
 To find these reads in SRA archive I would go with the following inquiry:
 
 **((transcriptomic[Source]) AND Drosophila melanogaster[Organism]) AND DDT**
 
+> why not use their SRA ids and look for it in the SRA (Short Read Archive)?
+
 However, I could not find the reads which were used in the analysis. But I found alternatives ([SRX1563253](https://www.ncbi.nlm.nih.gov/sra/SRX1563253[accn]), [SRX1542109](https://www.ncbi.nlm.nih.gov/sra/SRX1542109[accn])) which could be a replacement for these reads.
+
+> cool! (⌐■_■)
 
 To find these reads in SRA we can also simply extract SRA id from the article [4].
 
+> exactly! \o/
+
 **Short description of the samples:** we compared gene expression between two strains of _Drosophila melanogaster_: 91-R - DDT resistant flies and 91-C - DDT susceptible flies. The 91-R strain has been continually selected by maintaining the flies in a colony bottle with the presence of a 150-mg DDT/filter paper disk while 91-C was maintained without any exposure to DDT.  A total of 1,000 5-day-old _D.melanogaster_ flies (500 male and 500 female), not exposed to DDT within that generation, were pooled for each of three biological replicates per strain. Total RNA was extracted from each pool using the Qiagen RNeasy Maxi Kit according to the manufacturer’s instructions. Bidirectional Illumina RNA-seq libraries were constructed from each pool, and 160-bp paired-end (PE) sequence read data generated on an Illumina HiSeq 2500. [4]
+
+> `
 
 **Download the transcriptome**
 
