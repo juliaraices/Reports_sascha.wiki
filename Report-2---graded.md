@@ -6,6 +6,10 @@ First, a folder **SASCHA_module2** was created.
 
 **cd /nfs/scistore03/vicosgrp/Bioinformatics_2020/SASCHA_module2/**
 
+-
+again, I really like that you write all the steps! It will be super useful if/when you get back to this =]
+-
+
 ## Part I. Estimation of gene expression and detection of differentially expressed transcripts
 
 ### Sequencing reads
