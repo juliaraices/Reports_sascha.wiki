@@ -1,6 +1,6 @@
 # Practical 3: Gene expression (Part 1)
 
-#> 1
+> 1
 
 First, a folder **SASCHA_module2** was created. 
 
