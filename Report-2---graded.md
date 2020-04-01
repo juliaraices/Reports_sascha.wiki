@@ -43,7 +43,7 @@ To find these reads in SRA we can also simply extract SRA id from the article [4
 
 **Short description of the samples:** we compared gene expression between two strains of _Drosophila melanogaster_: 91-R - DDT resistant flies and 91-C - DDT susceptible flies. The 91-R strain has been continually selected by maintaining the flies in a colony bottle with the presence of a 150-mg DDT/filter paper disk while 91-C was maintained without any exposure to DDT.  A total of 1,000 5-day-old _D.melanogaster_ flies (500 male and 500 female), not exposed to DDT within that generation, were pooled for each of three biological replicates per strain. Total RNA was extracted from each pool using the Qiagen RNeasy Maxi Kit according to the manufacturer’s instructions. Bidirectional Illumina RNA-seq libraries were constructed from each pool, and 160-bp paired-end (PE) sequence read data generated on an Illumina HiSeq 2500. [4]
 
-> `
+> ※\(^o^)/※
 
 **Download the transcriptome**
 
@@ -51,13 +51,23 @@ _Drosophila melanogaster_ cDNA from ensembl database was downloaded with the fol
 
 **wget ftp://ftp.ensembl.org/pub/release-99/fasta/drosophila_melanogaster/cdna/Drosophila_melanogaster.BDGP6.28.cdna.all.fa.gz**
 
+> you can write code using ``` before and after it, to have the code in evidence:
+
+```
+it will look like this
+```
+
 ## Quantification of expression
 
 [kallisto](https://pachterlab.github.io/kallisto/about) is a program for quantifying abundances of transcripts from bulk and single-cell RNA-Seq data, or more generally of target sequences using high-throughput sequencing reads. [5]
 
+> I really love that you explain what the programs do. This is really useful for you and anyone who might read your reports/pipelines
+
 ### Indexing the transcriptome
 
 [kallistro_index.sh](https://github.com/agreshno/bioinf/blob/master/kallistro_index.sh) - builds an index from a FASTA formatted file of target sequences
+
+> you can also add a annotation files to the index ;)
 
 [kallistro_quant.sh](https://github.com/agreshno/bioinf/blob/master/kallistro_quant.sh) - runs the quantification algorithm
 
@@ -72,6 +82,8 @@ SRA inquiry | Output | SRA IDs | Sample description | # Mbases
 ((Ailuropoda melanoleuca[Organism]) AND transcriptomic[Source]) AND tongue | [Output1](https://www.ncbi.nlm.nih.gov/sra/?term=((Ailuropoda+melanoleuca%5BOrganism%5D)+AND+transcriptomic%5BSource%5D)+AND+tongue) | SRX1208772 | RNA-Seq of giant panda: tongue | 78890
 ((Ailuropoda melanoleuca[Organism]) AND transcriptomic[Source]) AND liver | [Output2](https://www.ncbi.nlm.nih.gov/sra/?term=((Ailuropoda+melanoleuca%5BOrganism%5D)+AND+transcriptomic%5BSource%5D)+AND+liver) | SRX1208869 | RNA-Seq of giant panda: liver | 78890
 
+> how would you go about answering that question with this data?
+
 b. What genes are transcribed by the early embryo of Drosophila? 
 
 **Table 3. Results of the search in SRA db**
@@ -85,6 +97,8 @@ SRA inquiry | Output | SRA IDs | Sample description | # Mbases
 ((((Drosophila[Organism]) AND transcriptomic[Source]) AND early embryo) AND strained library) AND GRO-Seq 
 
 But no samples were found. So I gradually reduced my search inquiry to the one in the table. Then I found three samples: ERX1400183 (cytosolic RNA), ERX1400184 (ribosome RNA), ERX1400185 (ribosome RNA). I chose the cytosolic sample.
+
+> perfect, sometimes this is the best approach, mainly if you are trying to find very specific datasets =]
 
 ## 3. Detection of differentially expressed genes using Sleuth
 
