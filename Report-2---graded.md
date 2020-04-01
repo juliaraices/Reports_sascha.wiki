@@ -1,5 +1,7 @@
 # Practical 3: Gene expression (Part 1)
 
+#> 1
+
 First, a folder **SASCHA_module2** was created. 
 
 **mkdir /nfs/scistore03/vicosgrp/Bioinformatics_2020/SASCHA_module2/**
@@ -182,9 +184,15 @@ To use R the following commands were used:
 
 `write.table(SummaryKallisto_table, file = "KallistoSummary_transcripts.txt")`
 
+
+> this can be in a script file in you github project folder, it doesn't have to be in the wiki (ﾉ◕ヮ◕)ﾉ*:・ﾟ✧
+
+
 This code created files with transcript expression [DEtranscripts_DDT.txt](https://github.com/agreshno/bioinf/blob/master/report2/DEtranscripts_DDT.txt) and [KallistoSummary_transcripts.txt](https://github.com/agreshno/bioinf/blob/master/report2/KallistoSummary_transcripts.txt) differentially expressed transcripts. 
 
 First, the biomart function of biocLite was used to get the gene names corresponding to each transcript in our cDNA file.
+
+> this next codes can also be a small script in your project folder ;)
 
 `#retrieve gene names from Biomart`
 
@@ -195,6 +203,8 @@ First, the biomart function of biocLite was used to get the gene names correspon
 `t2g <- dplyr::rename(t2g, target_id = ensembl_transcript_id,  ens_gene = ensembl_gene_id, ext_gene = external_gene_name)`
 
 Next, Sleuth was re-run with the aggregation_column = 'ens_gene' option.
+
+> what's the difference between this run and the one before?
 
 `#run Sleuth for whole genes`
 
@@ -249,6 +259,8 @@ This command produced [Gene_1.pdf](https://github.com/agreshno/bioinf/blob/maste
 ![FBgn0053105](https://github.com/agreshno/bioinf/blob/master/report2/FBgn0053105.png)
 **Figure 1. Difference between expression of FBgn0053105 in DDT resistant and DDT susceptible lines.**
 
+> great! what can you tell about the samples from this plot?
+
 `#tell R to produce a pdf file called Gene_2.pdf`
 
 `pdf("Gene_2.pdf", width=14, height=7)`
@@ -265,6 +277,8 @@ This command produced [Gene_2.pdf](https://github.com/agreshno/bioinf/blob/maste
 
 ![FBgn0053105](https://github.com/agreshno/bioinf/blob/master/report2/FBgn0013772.png)
 **Figure 2. Difference between expression of FBgn0013772 in DDT resistant and DDT susceptible lines.**
+
+> why did you choose this gene? Was it expressed in any particular manner? (or maybe differentialy expressed...?)
 
 `#tell R to produce a pdf file called Gene_3.pdf`
 
@@ -283,6 +297,8 @@ This command produced [Gene_3.pdf](https://github.com/agreshno/bioinf/blob/maste
 ![FBgn0053105](https://github.com/agreshno/bioinf/blob/master/report2/FBgn0283433.png)
 **Figure 3. Difference between expression of FBgn0053105 in DDT resistant and DDT susceptible lines.**
 
+> same question as for figure 2 =]
+
 # Practical 4: Gene expression (Part 2)
 
 ## 1. Files for work
@@ -297,10 +313,12 @@ A list of genes and their respective p-values for differential expression betwee
 A table containing the normalized expression and counts result for each genes | ExpressionSummary_DDT.txt
 A final table that contains both the normalized expression and the q-values for differential expression | DEgenes_expression_DDT.txt
 
+> what's the difference between p-values and q-values?
+
 ## 2. Overview of the expression data
 
 ### 2.1 Distribution of the expression value
-
+ Won't it occupy more than i need? is it a good strategy to use? 
 To check the distribution of the expression value R/3.5.2 was used. 
 
 This is the code for creating a box plot:
@@ -324,7 +342,11 @@ This is the code for creating a box plot:
 ![Boxplot1](https://github.com/agreshno/bioinf/blob/master/report2/Boxplot1.png)
 **Figure 4. Box-plot of the distributions of RNA-seq datasets for each sample.**
 
+> 	─=≡Σ((( つ◕ل͜◕)つ
+
 On this plot we have distributions of the expression value for different samples. As we can see, mean values for all of our sample are on the same level, which indicates that normalization worked well and we can compare gene expression values between samples.
+
+> (☞ﾟヮﾟ)☞
 
 ### 2.2 Correlation of replicates and heatmap 
 
@@ -357,6 +379,8 @@ All of the values are bigger than 0.9. This results also entitles us to compare 
 
 The potential candidate for resequencing could be SRR5311884, as it didn't form a cluster with SRR5311883 and SRR5311882 as expected. Three other samples (SRR5311879, SRR5311880 and SRR531181) formed a cluster, which makes sense since they are all replicates of 91-C strain.
 
+> great choice and explanation
+
 ## 3. Differential gene expression
 
 ### 3.1 Overview of genes with significant differential expression
@@ -376,6 +400,9 @@ The potential candidate for resequencing could be SRR5311884, as it didn't form 
 ![dim](https://github.com/agreshno/bioinf/blob/master/report2/dim.png)
 
 We can see that there are 1562 significantly different genes.
+
+> *significantly differentialy expressed
+> I know it's a weird sentence, but it's the right one >.<
 
 The names of all significant genes were printed in the file [significant_genes.txt](https://github.com/agreshno/bioinf/blob/master/report2/significant_genes.txt) with the following code:
 
@@ -423,11 +450,15 @@ Starch and sucrose metabolism | 7.963166e-5 | 21
 Metabolism of lipids | 0.004538 | 71
 Metabolism of amino acids and derivatives | 0.007967 | 40
 
+> great! ✿✿✿
+
 According to [Wikipedia](https://en.wikipedia.org/wiki/DDT)
 
 In insects, DDT opens sodium ion channels in neurons, causing them to fire spontaneously, which leads to spasms and eventual death.[22] Insects with certain mutations in their sodium channel gene are resistant to DDT and similar insecticides.[22] DDT resistance is also conferred by up-regulation of genes expressing cytochrome P450 in some insect species,[23] as greater quantities of some enzymes of this group accelerate the toxin's metabolism into inactive metabolites. (The same enzyme family is up-regulated in mammals too, e.g., in response to ethanol consumption.) Genomic studies in the model genetic organism _Drosophila melanogaster_ revealed that high level DDT resistance is polygenic, involving multiple resistance mechanisms.[24]
 
 The results of the analysis of the genes are in concordance with what is known about DDT resistance. Resistance is mediated by complex multi-gene enzyme systems such as esterases, cytochrome P450s and glutathione-S-trans-ferases. [1] Cytochromes P450 are a superfamily of enzymes containing heme as a cofactor that function as monooxygenases. Enzyme  systems  such  as  the  cytochrome  P450s detoxify a wide range of xenobiotic. [2] As we can see from the table with Protein Domain, P450 superfamily is in top 5, which is in agreement with this statement. If one cytochrome P450 was altered to cope with the metabolism of an insecticide, other  related  enzymes  might  be  able  to  take  over  its normal metabolic role. [1] This is an explanation for the observable upregulation of a variety of metabolic pathways.
+
+> if this is a quote, you need to put it between quotation marks, otherwise, you don't need the "According to Wikipedia" part before it
 
 **Table 8. Top three candidates for DDT-resistance**
 
@@ -439,6 +470,8 @@ FBgn0283433 | CG46276 | Sdic3
 
 ![Unc-115b](report2/Unc-115b.png)
 As we can see from this map, p24-2 gene overlaps with Unc-115b. Therefore, it most possible that the most upregulated gene is Unc-115b and not p24-2. This result is consistent with the results of earlier studies. [4]
+
+> perfect
 
 ### 3.2 Selecting genes with large changes between lines
 
@@ -475,6 +508,9 @@ FBgn0034259 | P32
 FBgn0033696 | **Cyp6g2** 
 FBgn0035666 | **Jon65Aii**
 
+> what is ext_gene?
+> try not to use abreviations in tables, or if you do, right the meaning of it in the table caption
+
 ### 3.2.2 Genes that are downregulated in the resistant lines
 
 `#subsetting downregulated genes`
@@ -482,6 +518,8 @@ FBgn0035666 | **Jon65Aii**
 `downregulated<-subset(significant, ratio>2 & qval<0.001)`
 
 **Table 10. Top 10 downregulated genes in DDT resistant Drosophila**
+
+> even in table captions, species and genus name should be evidenced (i.e. in italics)
 
 target_id | ext_gene
 -|-              
@@ -498,6 +536,8 @@ FBgn0035619 | **Alp10**
 
 Genes which are in bold were mentioned in the article [3] and are known to be upregulated/downregulated in DDT resistant lines. As we can see from these tables obtained results are consistent which results from the article. A possible explanation for slightly different results may be that different tools were used for the analysis.
 
+> perfect! great explanation and verification of it all!
+
 [1] [The genetics and genomics of insecticide resistance](https://www.sciencedirect.com/science/article/pii/S0168952504000174?via%3Dihub)
 
 [2] [Cytochrome P450](https://en.wikipedia.org/wiki/Cytochrome_P450)
@@ -507,3 +547,37 @@ Genes which are in bold were mentioned in the article [3] and are known to be up
 [4] [Changes in Neuronal Signaling and Cell Stress Response Pathways are Associated with a Multigenic Response of Drosophila melanogaster to DDT Selection](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC5737697/)
 
 [5] [kallisto guide](https://pachterlab.github.io/kallisto/about)
+
+> where is reference [22]?
+
+------
+
+> Dear Alexandra,
+
+> Again, I loved it. I really love that you use GitHub not only for your report, but also for your code! It is super nice and it will help you out in the future.
+
+> My one and only criticism is to not copy-paste things, or if you do - which is only ok for this reports, but is very frowned upon in academy - do put it in quotation marks to be very obvious, people can be petty sometimes and view it as plagiarism, even if that was not the case. I'm sorry to go over this so much, but I thought it would be better to be safe than sorry ノ( ゜-゜ノ) 
+
+> Also, because otherwise I would have nothing to teach you, because everything else was spot on! You really managed to improve from last report, which was not only unnecessary, but also hard, because the previous report was awesome as well!
+
+> Well done!
+
+> Julia
+
+
+
+Item | Grade
+-|-              
+Has title and author(s) (3-1) | 1
+All figures and tables have captions (3-1) | 1
+Captions are coherent and explain the figure/table (5-1) | 2
+All questions proposed were answered (5-1) | 1
+Text is well written and easy to read and understand (4-1) | 1
+It is possible to re-do the steps to get final product (5-1) | 1
+Submission until deadline (up to 0.7) | 0.7
+Pretty pictures (up to 0.05) | 0.05
+Well formatted text (up to 0.05) | 0.05
+References (up to 0.1) | 0.09
+Positive comments (up to 0.1) | 0.1
+Other | for git -> 0.1
+**Final Grade (5-1)** | *0.23 i.e. 1*
