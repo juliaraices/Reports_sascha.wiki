@@ -495,4 +495,4 @@ Well formatted text (up to 0.05) | 0.05
 References (up to 0.1) | 0.1
 Positive comments (up to 0.1) | 0.1
 Other | made on GitHub!! +0.05
-**Final Grade (5-1)** | ** 0.17 i.e. 1**
+**Final Grade (5-1)** | **0.17 i.e. 1**
