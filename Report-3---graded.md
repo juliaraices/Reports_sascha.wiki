@@ -32,7 +32,7 @@ The reads were downloaded and cleaned with Trimmomatic [1]. A link was made with
 
 > why did you create this link?
 
-One of the steps of C*H*IP-Seq protocol is a fragmentation of DNA. Since it is not a truly random process, it is required to have a control (*the* --an-- 'input' sample) for each ChIP-Seq experiment. An DNA sample is one that has been cross-linked and sonicated but not immuno-precipitated.
+One of the steps of C*H*IP-Seq protocol is a fragmentation of DNA. Since it is not a truly random process, it is required to have a control (*the* <del>an</del> 'input' sample) for each ChIP-Seq experiment. An DNA sample is one that has been cross-linked and sonicated but not immuno-precipitated.
 
 > why do you need to sonicate the DNA? what's the difference between the control and the experimental smaple?
 
@@ -82,7 +82,7 @@ Bowtie 2 [3] is an ultrafast and memory-efficient tool for aligning sequencing r
 
 > I really like that you link your own scripts. That's super smart =]
 
-### Keeping only uniquely mapped reads --reads--
+### Keeping only uniquely mapped reads <del>reads</del>
 
 Some reads have the expression "XS:i:" in their alignment - this means that they map to more than a single place in the genome, which could lead to problems when calling peaks. These reads were removed by telling grep to select only lines that DO NOT (-v) match "XS:i:". 
 
@@ -92,11 +92,15 @@ rm_mult_map.sh - to remove reads which map to more than a single place in the ge
 
 Another common problem that can lead to false positives in the presence of read duplicates that result from over-amplification during the library preparation. 
 
+> great
+
 Picard [4] is a program that can manipulate SAM and BAM files. Here, we will first create a BAM file that has the aligned reads sorted by coordinate on the chromosomes. Picard will then use this sorted BAM alignment to remove PCR duplicates, and store the remaining reads in a new BAM file. [picard.sh](https://github.com/agreshno/bioinf/blob/master/report3/picard.sh) script was used.
 
 For each library Non-Redundant Fraction (NRF) was calculated:
 
 NRF = Number of distinct uniquely mapping reads (i.e. after removing duplicates) / Total number of reads
+
+> great explanation! Always explain what acronyms mean =]
 
 **Table 1. Parameters of the used sequences**
 Library | Total | Duplicates | NRF | Complexity [[5](https://www.encodeproject.org/data-standards/terms/#library)]
@@ -138,17 +142,23 @@ H3K4me2_chip_peaks.narrowPeak | a list of peaks, containing the following column
 H3K4me2_chip_summits.bed | a list of the peak, their summit, their location, and -log10(p-value
 H3K4me2_chip_peaks.xls | a user-friendly version of each of the peaks
 
-Peaks were annotated whith [PAVIS](https://manticore.niehs.nih.gov/pavis2/) [7] (a tool for Peak Annotation and Visualization)
+> this table is awesome!!!!!!!
+
+Peaks were annotated w<del>h</del>ith [PAVIS](https://manticore.niehs.nih.gov/pavis2/) [7] (a tool for Peak Annotation and Visualization)
 
 "Species/Genome Assembly/Gene Set:" option was set to "D. melanogaster Flybase R6.05."
+
+> because it's the same version we used for mapping ;)
 
 "The query peak file to be annotated:" H3K4me2_chip_peaks.narrowPeak
 
 ![pie plot](https://github.com/agreshno/bioinf/blob/master/report3/plots/pie_chart.png)
 
-**Figure 5. Distribution of peaks in relation to genes**                                                         
+>**Figure 5. Distribution of peaks in relation to _gene region_**                                                         
 
 As we can see from this pie plot the most of peaks came from coding regions (introns or exons).
+
+> these are genic regions. By definition introns are non-coding.
 
 We have obtained enrichment table from PAVIS: [algorithmic_shirt.txt](https://github.com/agreshno/bioinf/blob/master/report3/files/algorithmic_shirt.txt). 
 
@@ -158,7 +168,7 @@ Overall number of peaks is 10147.
 
 ### Downloading RNA-Seq dataset
 
-To download a dataset for analysis script [download.sh](https://github.com/agreshno/bioinf/blob/master/report3/download.sh) was used. This is RNA-Seq data for Drosophila embryo (SRA ID [ERX278741](https://www.ncbi.nlm.nih.gov/sra/ERX278741)).
+To download a dataset for analysis *the* script [download.sh](https://github.com/agreshno/bioinf/blob/master/report3/download.sh) was used. This is RNA-Seq data for _Drosophila_ embryo (SRA ID [ERX278741](https://www.ncbi.nlm.nih.gov/sra/ERX278741)).
 
 Assessment of the quality of the reads was performed with a diagnostic tool FastQC. [fastqc.sh](https://github.com/agreshno/bioinf/blob/master/report3/fastqc.sh) script was created to perform the analysis.
 
@@ -169,6 +179,8 @@ Assessment of the quality of the reads was performed with a diagnostic tool Fast
 ![ERR305392_2_fastqc](https://github.com/agreshno/bioinf/blob/master/report3/fastqc_reports/plots/ERR305392_2_fastqc.png)
 
 **Figure 7. Per base sequence quality ERR305392_2 [Full report](https://github.com/agreshno/bioinf/blob/master/report3/fastqc_reports/ERR305392_2_fastqc.html)**
+
+> again, ti's great to have the quality plots =]
 
 The program Trimmomatic was used to trim/remove low quality reads or reads that have adapter sequences in them [trimm.sh](https://github.com/agreshno/bioinf/blob/master/report3/trimm.sh) script was used.
 
@@ -184,11 +196,15 @@ To assess the quality of the reads after Trimmomatic [fastqc_paired.sh](https://
 
 As we can see the quality of the reads became much better after the processing with Trimmomatic.
 
+> that's why we use it! \o/
+
 ### Download the transcriptome
 
-_Drosophila melanogaster_ cDNA from ensembl database was downloaded with the following command:
+_Drosophila melanogaster_ cDNA from Ensembl database was downloaded with the following command:
 
 **wget ftp://ftp.ensembl.org/pub/release-99/fasta/drosophila_melanogaster/cdna/Drosophila_melanogaster.BDGP6.28.cdna.all.fa.gz**
+
+> oh right, to write snipets of code you can use `` (and write the code inside =] this way it's looks nicer - and more pro)
 
 ### Indexing the transcriptome
 
@@ -318,11 +334,15 @@ barplot(bars$value,
 
 ```
 
+> great! but this R commands would be even better in another script ;)
+
 ![Rbarplot.png](https://github.com/agreshno/bioinf/blob/master/report3/plots/Rbarplot.png)
 
 **Figure 10. Low and high expression of genes overlapping with H3K4me2 mark.**
 
 From this barplot we can see that H3K4me2 mark active regions.
+
+> perfect
 
 ## 5. Average gene profiles
 
@@ -335,6 +355,8 @@ We used NGSplot [9] to create average H3K4me2 binding gene profiles.
 NGSplot requires indexed BAM files, which we produce using SAMtools (a program that can do all sorts of manipulations on SAM/BAM alignments). [bam_index.sh](https://github.com/agreshno/bioinf/blob/master/report3/bam_index.sh) script was used.
 
 **Average counts around the TSS in the ChIP and input data**
+
+> when you use an abreviaiton for the fiurst time *always* make clear what it means
 
 [average_counts.sh](https://github.com/agreshno/bioinf/blob/master/report3/average_counts.sh) script was used.
 
@@ -363,13 +385,19 @@ L 3000 | the plot will show 3000bps before and after the TSS
 
 As we can see from the comparison of the plots above, there is clear difference between the control and the actual ChIP-Seq signal.
 
+> great
+
 https://epigenie.com/guide-getting-started-with-chip-seq/
+
+> was this website suposed to be linke dto somehting, amybe?
 
 **Enrichment of H3K4me2 along the gene body**
 
 [both_average_counts.sh](https://github.com/agreshno/bioinf/blob/master/report3/both_average_counts.sh) was used.
 
 The job was canceled. The following output file was produced:
+
+> when a job is canceled, it's because you canceled it. If it spontaniously stoped, it failed
 
 ```
 Configuring variables...
@@ -399,6 +427,8 @@ slurmstepd-bigterra152: error: Exceeded job memory limit
 
 I tried to rerun some of the previous steps but that didn't help. I think the possible solution could be starting from the very begging this practical and go through each step once again (because I didn't put my every mistake in the report).
 
+> if you read the very last lines, it says you "exceeded job memory limit", this means all you have to do is give it more memory (in the #SBATCH mem=XG line increase X by 10G or something like that)
+
 **H3K4me2 binding profile at high and low expression genes**
 
 [high_low_counts.sh](https://github.com/agreshno/bioinf/blob/master/report3/high_low_counts.sh) was used.
@@ -419,6 +449,8 @@ As we can see from these plots, H3K4me2 associated with open/active chromatin. T
 
 ### Sources:
 
+> I love that you have references!!!
+
 [1] - Bolger, A. M., Lohse, M., & Usadel, B. (2014). Trimmomatic: A flexible trimmer for Illumina Sequence Data. Bioinformatics, btu170.
 
 [2] - Andrews, S. (2010). FastQC:  A Quality Control Tool for High Throughput Sequence Data [Online]. Available online at: http://www.bioinformatics.babraham.ac.uk/projects/fastqc/
@@ -438,3 +470,29 @@ As we can see from these plots, H3K4me2 associated with open/active chromatin. T
 [9] - Shen, L., Shao, N., Liu, X. et al. ngs.plot: Quick mining and visualization of next-generation sequencing data by integrating genomic databases. BMC Genomics 15, 284 (2014). https://doi.org/10.1186/1471-2164-15-284
 
 [10] - [High-Resolution Profiling of Histone Methylations in the Human Genome](https://www.sciencedirect.com/science/article/pii/S0092867407006009#fig1)
+
+
+***
+
+Dear Sascha,
+
+Just like with the other reports this was very good. It seems you were a bit lost in the beginning of the report/practical, if that was the case, feel free to let me know what was weird/wrong there. Apart from that everything was pretty clear and you did an awesome job.
+
+Well done,
+Julia
+
+Item | Grade
+-|-
+Has title and author(s) (3-1) | 1
+All figures and tables have captions (3-1) | 1
+Captions are coherent and explain the figure/table (5-1) | 1
+All questions proposed were answered (5-1) | 2
+Text is well written and easy to read and understand (4-1) | 1
+It is possible to re-do the steps to get final product (5-1) | 1
+Submission until deadline (up to 0.7) | 0.7
+Pretty pictures (up to 0.05) | 0.05
+Well formatted text (up to 0.05) | 0.05
+References (up to 0.1) | 0.1
+Positive comments (up to 0.1) | 0.1
+Other | made on GitHub!! +0.05
+**Final Grade (5-1)** | ** 0.17 i.e. 1**
