@@ -2,11 +2,15 @@
 
 The goal of the last two practicals was to understand the genomic distribution of the histone mark H3K4me2 in third instar larvae of _Drosophila melanogaster_, and to examine whether it is a mark of active or inactive chromatin.
 
+> (= ФェФ=)
+
 First, a folder SASCHA_module3 was created.
 
 **mkdir /nfs/scistore03/vicosgrp/Bioinformatics_2020/SASCHA_module3/**
 
 **cd /nfs/scistore03/vicosgrp/Bioinformatics_2020/SASCHA_module3/**
+
+> first steps for everything =]
 
 ## 1. ChIP-seq and input read quality 
 
@@ -14,7 +18,11 @@ Two datasets were used:
 
 * Gene expression in Drosophila third instar larvar: [https://www.ncbi.nlm.nih.gov/Traces/study/?acc=ERP003471](https://www.ncbi.nlm.nih.gov/Traces/study/?acc=ERP003471)
 
+> species and genus names have to always be in _italics_ (or in evidence in some other way)
+
 * H3K4me2 ChIP-seq: [https://trace.ncbi.nlm.nih.gov/Traces/sra/?study=SRP023385](https://trace.ncbi.nlm.nih.gov/Traces/sra/?study=SRP023385) 
+
+> always give the links! that's super important! well done!
 
 ### Checking the quality of the ChIP-seq reads
 
@@ -22,13 +30,19 @@ The reads were downloaded and cleaned with Trimmomatic [1]. A link was made with
 
 **ln -s /nfs/scistore03/vicosgrp/Bioinformatics_2019/SASCHA_module3/2-TrimmedReads/SRR&ast; .**
 
-One of the steps of CIP-Seq protocol is a fragmentation of DNA. Since it is not a truly random process, it is required to have a control (an 'input' sample) for each ChIP-Seq experiment. An DNA sample is one that has been cross-linked and sonicated but not immuno-precipitated.
+> why did you create this link?
+
+One of the steps of C*H*IP-Seq protocol is a fragmentation of DNA. Since it is not a truly random process, it is required to have a control (*the* --an-- 'input' sample) for each ChIP-Seq experiment. An DNA sample is one that has been cross-linked and sonicated but not immuno-precipitated.
+
+> why do you need to sonicate the DNA? what's the difference between the control and the experimental smaple?
 
 fastqc [2] files were obtained for each. They were in the folder **/nfs/scistore03/vicosgrp/Bioinformatics_2019/BV_module3/3-FastQC/**
 
 ![SRR869918_trimmed](https://github.com/agreshno/bioinf/blob/master/report3/fastqc_reports/plots/SRR869918_trimmed_fastqc.png)
 
 **Figure 1. Per base sequence quality SRR869918_trimmed [Full report](https://github.com/agreshno/bioinf/blob/master/report3/fastqc_reports/SRR869918_trimmed_fastqc.html)**
+
+> awesome! ƸӜƷ
 
 ![SRR869919_trimmed](https://github.com/agreshno/bioinf/blob/master/report3/fastqc_reports/plots/SRR869919_trimmed_fastqc.png)
 
@@ -42,6 +56,8 @@ fastqc [2] files were obtained for each. They were in the folder **/nfs/scistore
 
 **Figure 4. Per base sequence quality SRR869921_trimmed [Full report](https://github.com/agreshno/bioinf/blob/master/report3/fastqc_reports/SRR869921_trimmed_fastqc.html)**
 
+> awesome figures! ƸӜƷ ƸӜƷ ƸӜƷ
+
 ## 2. Preparation and filtering of BAM alignments 
 
 ### Alignment of reads to the genome
@@ -50,17 +66,23 @@ The _D. melanogaster_ genome was downloaded from [www.ensembl.org](www.ensembl.o
 
 **wget ftp://ftp.ensembl.org/pub/release-99/fasta/drosophila_melanogaster/dna/Drosophila_melanogaster.BDGP6.28.dna.chromosome.*.fa.gz**
 
+> <3
+
 To decompress the chromosome gzipped files so that bowtie2 can use them, and concatenate them into a single file the following command was used (the output was sent to the file DrosophilaChromosomes.fa):
 
 **zcat Drosophila_melanogaster.BDGP6.28.dna.chromosome.*.fa.gz > DrosophilaChromosomes.fa**
 
 Bowtie 2 [3] is an ultrafast and memory-efficient tool for aligning sequencing reads to long reference sequences. 
 
+> great and short description of the program and why to use it
+
 [bowtie2_index.sh](https://github.com/agreshno/bioinf/blob/master/report3/bowtie2_index.sh) - to index the genome
 
 [bowtie2_align.sh](https://github.com/agreshno/bioinf/blob/master/report3/bowtie2_align.sh) - to create the alignment
 
-### Keeping only uniquely mapped reads reads
+> I really like that you link your own scripts. That's super smart =]
+
+### Keeping only uniquely mapped reads --reads--
 
 Some reads have the expression "XS:i:" in their alignment - this means that they map to more than a single place in the genome, which could lead to problems when calling peaks. These reads were removed by telling grep to select only lines that DO NOT (-v) match "XS:i:". 
 
